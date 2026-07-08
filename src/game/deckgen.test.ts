@@ -83,6 +83,20 @@ describe('generateDeck (hard)', () => {
   })
 })
 
+describe('shape restrictions', () => {
+  const seeds = [1, 2, 42, 1234, 7]
+
+  it.each(seeds)('seed %i uses only bent 3/4-square shapes', (seed) => {
+    for (const config of [EASY_DECK, HARD_DECK]) {
+      const deck = generateDeck(seed, config)
+      for (const t of deck) {
+        if (t.size === 3) expect(t.shape).toBe('L3') // no straight I3
+        if (t.size === 4) expect(['T4', 'S4', 'L4']).toContain(t.shape) // no I4/O4
+      }
+    }
+  })
+})
+
 describe('determinism', () => {
   it('same seed yields identical decks', () => {
     const a = generateDeck(555, EASY_DECK)

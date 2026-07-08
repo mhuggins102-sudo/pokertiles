@@ -4,6 +4,7 @@ import { BLANK, JOKER, type Square } from './game/cards'
 import {
   BLANK_COST,
   JOKER_COST,
+  MODES,
   beltCost,
   canRefresh,
   newGame,
@@ -177,13 +178,13 @@ export function App() {
                 className={mode === 'easy' ? 'active' : ''}
                 onClick={() => setMode('easy')}
               >
-                Easy · joker · target 300
+                Easy · joker · target {MODES.easy.target}
               </button>
               <button
                 className={mode === 'hard' ? 'active' : ''}
                 onClick={() => setMode('hard')}
               >
-                Hard · no joker · target 350
+                Hard · no joker · target {MODES.hard.target}
               </button>
             </div>
           </label>

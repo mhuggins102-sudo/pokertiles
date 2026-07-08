@@ -47,11 +47,11 @@ describe('basic hand categories', () => {
   it('straight flush', () => {
     expect(scoreLine(line('5c', '6c', '7c', '8c', '9c')).category).toBe('straight-flush')
   })
-  it('royal flush', () => {
-    expect(scoreLine(line('Tc', 'Jc', 'Qc', 'Kc', 'Ac')).category).toBe('royal-flush')
+  it('natural royal flush', () => {
+    expect(scoreLine(line('Tc', 'Jc', 'Qc', 'Kc', 'Ac')).category).toBe('natural-royal-flush')
   })
-  it('five of a kind (duplicate cards from the deck)', () => {
-    expect(scoreLine(line('7c', '7d', '7h', '7s', '7c')).category).toBe('five-of-a-kind')
+  it('natural five of a kind (duplicate cards from the deck)', () => {
+    expect(scoreLine(line('7c', '7d', '7h', '7s', '7c')).category).toBe('natural-five-of-a-kind')
   })
 })
 
@@ -68,11 +68,32 @@ describe('jokers are wild', () => {
   it('joker upgrades pair to trips over completing a lesser hand', () => {
     expect(scoreLine(line('7c', '7d', 'JK', '3s', '9c')).category).toBe('three-of-a-kind')
   })
-  it('two jokers plus trips make five of a kind', () => {
-    expect(scoreLine(line('7c', '7d', '7h', 'JK', 'JK')).category).toBe('five-of-a-kind')
+  it('two jokers plus trips make a wild five of a kind', () => {
+    expect(scoreLine(line('7c', '7d', '7h', 'JK', 'JK')).category).toBe('wild-five-of-a-kind')
   })
-  it('joker completes a royal flush', () => {
-    expect(scoreLine(line('Tc', 'Jc', 'Qc', 'JK', 'Ac')).category).toBe('royal-flush')
+  it('joker completes a wild royal flush', () => {
+    expect(scoreLine(line('Tc', 'Jc', 'Qc', 'JK', 'Ac')).category).toBe('wild-royal-flush')
+  })
+})
+
+describe('natural vs wild ranking and values', () => {
+  it('natural royal (400) outranks wild royal (160)', () => {
+    expect(scoreLine(line('Tc', 'Jc', 'Qc', 'Kc', 'Ac')).points).toBe(400)
+    expect(scoreLine(line('Tc', 'Jc', 'Qc', 'Kc', 'JK')).points).toBe(160)
+  })
+  it('natural five (300) outranks wild five (200)', () => {
+    expect(scoreLine(line('9c', '9d', '9h', '9s', '9c')).points).toBe(300)
+    expect(scoreLine(line('9c', '9d', '9h', '9s', 'JK')).points).toBe(200)
+  })
+  it('a joker used elsewhere still marks a five-of-a-kind wild', () => {
+    // four natural 9s + joker -> joker becomes the fifth 9 (wild five)
+    expect(scoreLine(line('9c', '9d', '9h', '9s', 'JK')).category).toBe('wild-five-of-a-kind')
+  })
+  it('mid-tier values follow the table', () => {
+    expect(scoreLine(line('2c', '5c', '9c', 'Jc', 'Kc')).points).toBe(25) // flush
+    expect(scoreLine(line('2c', '2d', '2h', '9s', '9c')).points).toBe(35) // full house
+    expect(scoreLine(line('2c', '2d', '2h', '2s', '9c')).points).toBe(80) // quads
+    expect(scoreLine(line('2c', '2d', '9h', '9s', 'Kc')).points).toBe(5) // two pair
   })
 })
 
@@ -117,9 +138,9 @@ describe('scoreBoard', () => {
     const grid = emptyGrid()
     grid[0] = line('2c', '5c', '9c', 'Jc', 'Kc') as any
     const res = scoreBoard(grid)
-    // row0 flush = 40; other 4 rows unfinished (-25 each) = -100.
+    // row0 flush; other 4 rows unfinished (-25 each) = -100.
     // all 5 columns have a hole -> unfinished (-25 each) = -125.
     expect(res.rows[0].points).toBe(HAND_VALUES.flush)
-    expect(res.total).toBe(40 - 100 - 125)
+    expect(res.total).toBe(HAND_VALUES.flush - 100 - 125)
   })
 })

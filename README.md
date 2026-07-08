@@ -31,14 +31,23 @@ You start with **20 chips** and never earn more — chips are a fixed budget.
 
 Each of the 5 rows and 5 columns is a 5-card poker hand:
 
+Values follow full-pay **Joker Poker** ratios, with the very top pulled in so a
+single premium line can't dominate the 10-line board. "Natural" means the line
+contains no joker; "wild" means it uses at least one.
+
 | Hand | Points | | Hand | Points |
 |---|---|---|---|---|
-| Five of a Kind | 150 | | Straight | 30 |
-| Royal Flush | 120 | | Three of a Kind | 20 |
-| Straight Flush | 90 | | Two Pair | 12 |
-| Four of a Kind | 70 | | Pair | 5 |
-| Full House | 50 | | High Card | 0 |
-| Flush | 40 | | **Unfinished line** | **−25** |
+| Royal Flush (natural) | 400 | | Full House | 35 |
+| Five of a Kind (natural) | 300 | | Flush | 25 |
+| Five of a Kind (wild) | 200 | | Straight | 15 |
+| Royal Flush (wild) | 160 | | Three of a Kind | 10 |
+| Straight Flush | 120 | | Two Pair | 5 |
+| Four of a Kind | 80 | | Pair | 5 |
+| | | | High Card | 0 |
+| | | | **Unfinished line** | **−25** |
+
+A *natural* five-of-a-kind is possible only because our deck contains each card
+twice — real Joker Poker can never make one.
 
 - **Joker** — fully wild (any rank and suit).
 - **Blank** — fills a hole so a line isn't "unfinished", but disables any hand
@@ -47,13 +56,16 @@ Each of the 5 rows and 5 columns is a 5-card poker hand:
 
 ## Difficulty
 
-| Mode | Joker in deck | Deck squares | Target |
+| Mode | Joker in deck | Deck squares | Target* |
 |---|---|---|---|
-| Easy | yes (1) | 105 (19×1 + 10×2 + 10×3 + 9×4) | 300 |
-| Hard | no | 104 (18×1 + 10×2 + 10×3 + 9×4) | 350 |
+| Easy | yes (1) | 105 (19×1 + 10×2 + 10×3 + 9×4) | 150 |
+| Hard | no | 104 (18×1 + 10×2 + 10×3 + 9×4) | 200 |
+
+*Targets are provisional and will be retuned after playtesting.
 
 Every one of the 52 cards appears **twice** in the deck, and no rank ever
-repeats on a single tile.
+repeats on a single tile. Tiles of 3 and 4 squares are always "bent" — never a
+straight line, and 4-square tiles are never a 2×2 square.
 
 ## Develop
 

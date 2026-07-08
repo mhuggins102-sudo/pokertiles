@@ -1,8 +1,10 @@
 import { HAND_LABELS, HAND_VALUES, type HandCategory } from '../game/scoring'
 
 const ORDER: HandCategory[] = [
-  'five-of-a-kind',
-  'royal-flush',
+  'natural-royal-flush',
+  'natural-five-of-a-kind',
+  'wild-five-of-a-kind',
+  'wild-royal-flush',
   'straight-flush',
   'four-of-a-kind',
   'full-house',

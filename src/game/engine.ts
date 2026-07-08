@@ -38,9 +38,11 @@ export interface ModeConfig {
   deck: DeckConfig
 }
 
+// Targets are provisional — retuned for the Joker-Poker "top capped" table
+// (mid-tier hands are worth roughly half the old values). Adjust after play.
 export const MODES: Record<Mode, ModeConfig> = {
-  easy: { target: 300, joker: true, deck: EASY_DECK },
-  hard: { target: 350, joker: false, deck: HARD_DECK },
+  easy: { target: 150, joker: true, deck: EASY_DECK },
+  hard: { target: 200, joker: false, deck: HARD_DECK },
 }
 
 // Belt index 0 is leftmost (cost 2); index 3 is rightmost (cost 0 / free).

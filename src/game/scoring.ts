@@ -1,28 +1,35 @@
 // Line scoring.
 //
-// Each of the 5 rows and 5 columns is a 5-card poker hand. Point values come
-// straight from Poker Grid's "Hand values" table:
+// Each of the 5 rows and 5 columns is a 5-card poker hand. Point values follow
+// full-pay Joker Poker ratios, with the very top pulled in so a single premium
+// line can't dominate a 10-line board:
 //
-//   Five of a Kind   150      Straight          30
-//   Royal Flush      120      Three of a Kind   20
-//   Straight Flush    90      Two Pair          12
-//   Four of a Kind    70      Pair               5
-//   Full House        50      High Card          0
-//   Flush             40      Unfinished line  -25
+//   Royal Flush (natural)    400      Full House        35
+//   Five of a Kind (natural) 300      Flush             25
+//   Five of a Kind (wild)    200      Straight          15
+//   Royal Flush (wild)       160      Three of a Kind   10
+//   Straight Flush           120      Two Pair           5
+//   Four of a Kind            80      Pair               5
+//                                     High Card          0
+//                                     Unfinished line  -25
+//
+// "Natural" means the line contains no joker; "wild" means it uses at least one.
 //
 // Wilds:
 //   * Joker  — fully wild; can stand in for any rank and suit.
 //   * Blank  — fills a hole so the line isn't "unfinished", but disables any
-//     hand needing a five-card combination (Five of a Kind, Royal Flush,
-//     Straight Flush, Full House, Flush, Straight). Rank-only hands up to
-//     Four of a Kind still score.
+//     hand needing a five-card combination (Five of a Kind, Royal/Straight
+//     Flush, Full House, Flush, Straight). Rank-only hands up to Four of a Kind
+//     still score.
 
 import type { Cell } from './board'
 import type { Square } from './cards'
 
 export type HandCategory =
-  | 'five-of-a-kind'
-  | 'royal-flush'
+  | 'natural-royal-flush'
+  | 'natural-five-of-a-kind'
+  | 'wild-five-of-a-kind'
+  | 'wild-royal-flush'
   | 'straight-flush'
   | 'four-of-a-kind'
   | 'full-house'
@@ -34,24 +41,33 @@ export type HandCategory =
   | 'high-card'
   | 'unfinished'
 
+// Full-pay Joker Poker ratios, with the very top pulled in so a single premium
+// line can't run away with a 10-line board. "Natural" = no joker in the line;
+// "wild" = the hand uses at least one joker. (A natural five-of-a-kind is only
+// possible because our deck contains each card twice — real Joker Poker can't
+// make one.)
 export const HAND_VALUES: Record<HandCategory, number> = {
-  'five-of-a-kind': 150,
-  'royal-flush': 120,
-  'straight-flush': 90,
-  'four-of-a-kind': 70,
-  'full-house': 50,
-  flush: 40,
-  straight: 30,
-  'three-of-a-kind': 20,
-  'two-pair': 12,
+  'natural-royal-flush': 400,
+  'natural-five-of-a-kind': 300,
+  'wild-five-of-a-kind': 200,
+  'wild-royal-flush': 160,
+  'straight-flush': 120,
+  'four-of-a-kind': 80,
+  'full-house': 35,
+  flush: 25,
+  straight: 15,
+  'three-of-a-kind': 10,
+  'two-pair': 5,
   pair: 5,
   'high-card': 0,
   unfinished: -25,
 }
 
 export const HAND_LABELS: Record<HandCategory, string> = {
-  'five-of-a-kind': 'Five of a Kind',
-  'royal-flush': 'Royal Flush',
+  'natural-royal-flush': 'Royal Flush (natural)',
+  'natural-five-of-a-kind': 'Five of a Kind (natural)',
+  'wild-five-of-a-kind': 'Five of a Kind (wild)',
+  'wild-royal-flush': 'Royal Flush (wild)',
   'straight-flush': 'Straight Flush',
   'four-of-a-kind': 'Four of a Kind',
   'full-house': 'Full House',
@@ -142,7 +158,10 @@ function canTwoPair(counts: number[], jokers: number): boolean {
   return pairs >= 2
 }
 
-// Best hand for a fully filled line (no blanks). Jokers are wild.
+// Best hand for a fully filled line (no blanks). Jokers are wild. Categories
+// are tested in descending point order; "natural" hands use no joker. Royal and
+// five-of-a-kind are mutually exclusive with each other and with straight flush,
+// so this ordering yields the highest-scoring category.
 function evaluateFull(parts: LineParts): HandCategory {
   const counts = rankCountsDesc(parts.cards)
   const top = counts[0] ?? 0
@@ -151,14 +170,19 @@ function evaluateFull(parts: LineParts): HandCategory {
   const distinct = distinctRanks(parts.cards)
   const flush = isFlush(parts)
   const window = straightWindow(parts)
+  const isRoyalShape = window !== null && [...distinct].every((r) => ROYAL_WINDOW.has(r))
 
-  if (top + j >= 5) return 'five-of-a-kind'
-
-  // Royal: flush + straight using the 10-A window.
-  if (flush && window !== null && [...distinct].every((r) => ROYAL_WINDOW.has(r))) {
-    return 'royal-flush'
-  }
+  // Natural royal (no joker) — 400
+  if (flush && isRoyalShape && j === 0) return 'natural-royal-flush'
+  // Natural five of a kind — five same rank, no joker — 300
+  if (top >= 5) return 'natural-five-of-a-kind'
+  // Wild five of a kind — 200
+  if (top + j >= 5) return 'wild-five-of-a-kind'
+  // Wild royal (joker present) — 160
+  if (flush && isRoyalShape) return 'wild-royal-flush'
+  // Straight flush (natural or wild pay the same) — 120
   if (flush && window !== null) return 'straight-flush'
+  // Four of a kind — 80
   if (top + j >= 4) return 'four-of-a-kind'
 
   // Full house: a triple and a pair (distinct ranks), jokers filling deficits.

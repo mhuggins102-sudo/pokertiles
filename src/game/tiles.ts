@@ -43,11 +43,14 @@ export const SHAPES: Record<ShapeName, ShapeDef> = {
   L4: { name: 'L4', size: 4, offsets: [[0, 0], [1, 0], [2, 0], [2, 1]] },
 }
 
+// Generation excludes perfectly-straight trominoes/tetrominoes and the 2×2
+// square, so 3- and 4-square tiles are always "bent". (I3/I4/O4 defs remain
+// above but are unused by the generator.)
 export const SHAPES_BY_SIZE: Record<number, ShapeName[]> = {
   1: ['X1'],
   2: ['I2'],
-  3: ['I3', 'L3'],
-  4: ['I4', 'O4', 'T4', 'S4', 'L4'],
+  3: ['L3'],
+  4: ['T4', 'S4', 'L4'],
 }
 
 export interface Tile {
