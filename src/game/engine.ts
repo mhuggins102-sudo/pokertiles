@@ -24,10 +24,13 @@ import type { Tile } from './tiles'
 export type Mode = 'easy' | 'hard'
 
 export const STARTING_CHIPS = 20
-export const REFRESH_COST = 3
+export const REFRESH_COST = 2
 export const BLANK_COST = 2
 export const JOKER_COST = 5
 export const BELT_SIZE = 4
+
+// Belt slot costs, left → right. The rightmost slot is always free.
+export const BELT_COSTS = [2, 1, 1, 0]
 
 export interface ModeConfig {
   target: number
@@ -40,9 +43,9 @@ export const MODES: Record<Mode, ModeConfig> = {
   hard: { target: 350, joker: false, deck: HARD_DECK },
 }
 
-// Belt index 0 is leftmost (cost 3); index 3 is rightmost (cost 0 / free).
+// Belt index 0 is leftmost (cost 2); index 3 is rightmost (cost 0 / free).
 export function beltCost(index: number): number {
-  return BELT_SIZE - 1 - index
+  return BELT_COSTS[index]
 }
 
 export interface GameState {
@@ -150,7 +153,7 @@ export function placeBeltTile(
   const grid = applyPlacement(state.grid, placement)
 
   // Slide: tiles left of the purchased slot shift right; a new tile enters at
-  // the leftmost (cost-3) slot. Tiles to the right keep their cheaper prices.
+  // the leftmost (cost-2) slot. Tiles to the right keep their cheaper prices.
   const { tile: incoming, rest } = draw(state.drawPile)
   const belt: (Tile | null)[] = new Array(BELT_SIZE).fill(null)
   for (let j = index + 1; j < BELT_SIZE; j++) belt[j] = state.belt[j]

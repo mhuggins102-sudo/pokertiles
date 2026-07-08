@@ -10,6 +10,7 @@ import type { Square } from './cards'
 export type Offset = readonly [number, number] // [row, col]
 
 export type ShapeName =
+  | 'X1'
   | 'I2'
   | 'I3'
   | 'L3'
@@ -27,6 +28,8 @@ export interface ShapeDef {
 
 // Free polyominoes (rotation + reflection collapse to these canonical forms).
 export const SHAPES: Record<ShapeName, ShapeDef> = {
+  // Monomino (size 1)
+  X1: { name: 'X1', size: 1, offsets: [[0, 0]] },
   // Dominoes (size 2)
   I2: { name: 'I2', size: 2, offsets: [[0, 0], [0, 1]] },
   // Trominoes (size 3)
@@ -41,6 +44,7 @@ export const SHAPES: Record<ShapeName, ShapeDef> = {
 }
 
 export const SHAPES_BY_SIZE: Record<number, ShapeName[]> = {
+  1: ['X1'],
   2: ['I2'],
   3: ['I3', 'L3'],
   4: ['I4', 'O4', 'T4', 'S4', 'L4'],

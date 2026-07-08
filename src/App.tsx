@@ -230,8 +230,9 @@ export function App() {
           )}
           {!firstMove && sel.source && (
             <div className="hint">
-              Placing {sel.source.kind === 'belt' ? 'tile' : sel.source.kind} — hover a cell (must
-              touch an existing tile). {canRotate && 'R rotate · '}F flip · Esc cancel
+              Placing {sel.source.kind === 'belt' ? 'tile' : sel.source.kind} — click to drop the
+              ● dotted square on that cell (must touch an existing tile).{' '}
+              {canRotate && 'R rotate · '}F flip · Esc cancel
             </div>
           )}
           {!sel.source && <div className="hint dim">Pick a tile from the conveyor or buy a blank/joker.</div>}
@@ -239,6 +240,7 @@ export function App() {
             grid={game.grid}
             preview={preview.cells}
             previewValid={preview.valid}
+            anchor={preview.cells.length ? { r: preview.cells[0].r, c: preview.cells[0].c } : null}
             onHoverCell={(r, c) => setHover({ r, c })}
             onLeave={() => setHover(null)}
             onClickCell={commitAt}
@@ -256,7 +258,14 @@ export function App() {
           {sel.source && selectedTile && (
             <div className="selected-panel">
               <div className="selected-preview">
-                <TileView tile={selectedTile} rotation={sel.rotation} flipped={sel.flipped} fit={132} minCell={30} />
+                <TileView
+                  tile={selectedTile}
+                  rotation={sel.rotation}
+                  flipped={sel.flipped}
+                  fit={150}
+                  minCell={42}
+                  showAnchor
+                />
               </div>
               <div className="selected-controls">
                 {canRotate && (

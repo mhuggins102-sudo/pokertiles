@@ -22,13 +22,13 @@ describe('game setup', () => {
     const s = newGame('easy', 42)
     expect(s.chips).toBe(STARTING_CHIPS)
     expect(s.belt.filter(Boolean)).toHaveLength(4)
-    expect(s.drawPile.length).toBe(32) // 36 - 4
+    expect(s.drawPile.length).toBe(44) // 48 easy tiles - 4 on the belt
     expect(s.gameOver).toBe(false)
     expect(s.target).toBe(MODES.easy.target)
   })
 
-  it('belt costs run 3,2,1,0 left to right', () => {
-    expect([0, 1, 2, 3].map(beltCost)).toEqual([3, 2, 1, 0])
+  it('belt costs run 2,1,1,0 left to right', () => {
+    expect([0, 1, 2, 3].map(beltCost)).toEqual([2, 1, 1, 0])
   })
 })
 
@@ -49,9 +49,9 @@ describe('belt pricing and slide', () => {
 
   it('buying the most expensive (leftmost) tile only replaces that slot', () => {
     const s = newGame('easy', 7)
-    const placement = firstBeltPlacement(s, 0) // cost 3
+    const placement = firstBeltPlacement(s, 0) // cost 2
     const next = placeBeltTile(s, 0, placement)
-    expect(next.chips).toBe(STARTING_CHIPS - 3)
+    expect(next.chips).toBe(STARTING_CHIPS - 2)
     expect(next.belt[1]).toBe(s.belt[1])
     expect(next.belt[2]).toBe(s.belt[2])
     expect(next.belt[3]).toBe(s.belt[3])
@@ -93,11 +93,11 @@ describe('optional purchases', () => {
 })
 
 describe('refresh', () => {
-  it('costs 3, replaces the belt, and removes old tiles from the game', () => {
+  it('costs 2, replaces the belt, and removes old tiles from the game', () => {
     const s = newGame('easy', 11)
     const oldBelt = s.belt.filter(Boolean)
     const next = refresh(s)
-    expect(next.chips).toBe(STARTING_CHIPS - 3)
+    expect(next.chips).toBe(STARTING_CHIPS - 2)
     expect(next.discarded).toBe(4)
     // None of the old belt tiles should reappear (they're discarded).
     const oldIds = new Set(oldBelt.map((t) => t!.id))

@@ -35,7 +35,7 @@ function noDuplicateRankPerTile(deck: Tile[]): boolean {
 }
 
 function sizeDistribution(deck: Tile[]): Record<number, number> {
-  const dist: Record<number, number> = { 2: 0, 3: 0, 4: 0 }
+  const dist: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0 }
   for (const t of deck) dist[t.size] += 1
   return dist
 }
@@ -46,10 +46,10 @@ describe('generateDeck (easy)', () => {
 
   it.each(seeds)('seed %i produces a valid 105-square deck', (seed) => {
     const deck = generateDeck(seed, EASY_DECK)
-    expect(deck).toHaveLength(36)
+    expect(deck).toHaveLength(48) // 19 + 10 + 10 + 9
     expect(squareCount(deck)).toBe(105)
     expect(jokerCount(deck)).toBe(1)
-    expect(sizeDistribution(deck)).toEqual({ 2: 12, 3: 15, 4: 9 })
+    expect(sizeDistribution(deck)).toEqual({ 1: 19, 2: 10, 3: 10, 4: 9 })
     expect(noDuplicateRankPerTile(deck)).toBe(true)
 
     const tally = cardTally(deck)
@@ -67,10 +67,10 @@ describe('generateDeck (hard)', () => {
 
   it.each(seeds)('seed %i produces a valid 104-square deck', (seed) => {
     const deck = generateDeck(seed, HARD_DECK)
-    expect(deck).toHaveLength(36)
+    expect(deck).toHaveLength(47) // 18 + 10 + 10 + 9
     expect(squareCount(deck)).toBe(104)
     expect(jokerCount(deck)).toBe(0)
-    expect(sizeDistribution(deck)).toEqual({ 2: 12, 3: 16, 4: 8 })
+    expect(sizeDistribution(deck)).toEqual({ 1: 18, 2: 10, 3: 10, 4: 9 })
     expect(noDuplicateRankPerTile(deck)).toBe(true)
 
     const tally = cardTally(deck)

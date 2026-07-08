@@ -49,8 +49,17 @@ export function suitSymbol(suit: Suit): string {
   return SUIT_SYMBOL[suit]
 }
 
-export function isRed(suit: Suit): boolean {
-  return suit === 'D' || suit === 'H'
+// Four-color deck: each suit gets its own color for readability.
+// clubs → green, diamonds → blue, hearts → red, spades → black.
+const SUIT_CLASS: Record<Suit, string> = {
+  C: 'suit-c',
+  D: 'suit-d',
+  H: 'suit-h',
+  S: 'suit-s',
+}
+
+export function suitColorClass(suit: Suit): string {
+  return SUIT_CLASS[suit]
 }
 
 export function squareLabel(sq: Square): string {

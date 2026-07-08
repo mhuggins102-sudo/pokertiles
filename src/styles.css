@@ -241,6 +241,7 @@ button {
   justify-content: center;
   position: relative;
   min-height: 0;
+  container-type: size;
   transition: background 0.1s ease;
 }
 .board-cell.center {
@@ -259,14 +260,21 @@ button {
   background: rgba(239, 91, 107, 0.14);
   border-color: var(--danger);
 }
+.board-cell.ghost-anchor {
+  box-shadow: inset 0 0 0 3px #fff;
+}
 .ghost {
-  opacity: 0.75;
+  opacity: 0.8;
   width: 100%;
   height: 100%;
 }
 
 /* ---------- Card faces ---------- */
+/* Pips scale with the cell via container units (cqmin), so the board and the
+   enlarged rotate/flip preview get big legible numbers while belt slots stay
+   readable. Each cell sets container-type: size. */
 .face {
+  position: relative;
   width: 100%;
   height: 100%;
   border-radius: 7px;
@@ -276,6 +284,7 @@ button {
   justify-content: center;
   line-height: 1;
   user-select: none;
+  overflow: hidden;
 }
 .face-card {
   background: var(--card-bg);
@@ -283,33 +292,58 @@ button {
 }
 .face-card .rank {
   font-weight: 800;
-  font-size: clamp(13px, 2.4vw, 22px);
+  font-size: 42cqmin;
 }
 .face-card .suit {
-  font-size: clamp(11px, 2vw, 18px);
+  font-size: 34cqmin;
+  margin-top: 2cqmin;
 }
-.face-card.red {
-  color: var(--card-red);
+/* Four-color deck */
+.face-card.suit-c {
+  color: #1f9d55; /* clubs — green */
 }
-.face-card.black {
-  color: var(--card-black);
+.face-card.suit-d {
+  color: #2b6cff; /* diamonds — blue */
+}
+.face-card.suit-h {
+  color: #d1394c; /* hearts — red */
+}
+.face-card.suit-s {
+  color: #1b2530; /* spades — black */
 }
 .face-joker {
   background: linear-gradient(135deg, #6a3df0, #b13df0);
   color: #fff;
-  gap: 2px;
+  gap: 2cqmin;
 }
 .joker-star {
-  font-size: clamp(12px, 2.2vw, 20px);
+  font-size: 34cqmin;
 }
 .joker-word {
-  font-size: 8px;
-  letter-spacing: 0.08em;
+  font-size: 13cqmin;
+  letter-spacing: 0.06em;
   font-weight: 700;
 }
 .face-blank {
   background: repeating-linear-gradient(45deg, #2a3442, #2a3442 6px, #232c39 6px, #232c39 12px);
   color: var(--ink-dim);
+}
+.blank-mark {
+  font-size: 40cqmin;
+}
+.anchor-dot {
+  position: absolute;
+  top: 6%;
+  left: 6%;
+  width: 24%;
+  height: 24%;
+  min-width: 7px;
+  min-height: 7px;
+  max-width: 14px;
+  max-height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgba(5, 34, 26, 0.55);
 }
 
 /* ---------- Conveyor ---------- */
@@ -389,6 +423,7 @@ button {
 }
 .tileview-cell {
   border-radius: 5px;
+  container-type: size;
 }
 .tileview-cell.filled {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);

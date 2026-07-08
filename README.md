@@ -1,9 +1,9 @@
 # Poker Tiles
 
 A single-player, score-attack spin-off of **Poker Grid**. Instead of drawing
-cards, you buy variable-sized polyomino **tiles** — each square carrying a
-playing card — off a 4-slot **conveyor belt** and place them on a 5×5 grid. At
-game end, every row and column is scored as a poker hand.
+cards, you buy polyomino **tiles** of 1–4 squares — each square carrying a
+playing card (four-color deck) — off a 4-slot **conveyor belt** and place them
+on a 5×5 grid. At game end, every row and column is scored as a poker hand.
 
 This is a **playtest prototype**: the priority is a correct economy, placement
 engine, and scoring, with a functional (deliberately plain) UI.
@@ -13,14 +13,14 @@ engine, and scoring, with a functional (deliberately plain) UI.
 1. **Deal** a game (Easy or Hard, optionally with a seed for reproducible runs).
 2. Each turn you take the mandatory **main action** — buy one belt tile and
    place it — and any number of optional pre-actions.
-3. The conveyor holds 4 tiles priced (left → right) **3, 2, 1, 0**. The
+3. The conveyor holds 4 tiles priced (left → right) **2, 1, 1, 0**. The
    rightmost is always **free**. After you buy a tile the belt slides right and
-   a fresh tile enters the left (cost-3) slot.
+   a fresh tile enters the left (cost-2) slot.
 4. Your **first** tile must cover the ★ center cell. Every later placement must
    share an edge with an existing tile. Tiles can be **rotated** (R) and
    **flipped** (F) before placing.
 5. **Optional actions** (any order, any number, if you can afford them):
-   - **Refresh belt** (−3): discard all 4 tiles (out of the game) and draw 4 new.
+   - **Refresh belt** (−2): discard all 4 tiles (out of the game) and draw 4 new.
    - **Buy blank** (−2): a 1×1 blank square, placed immediately.
    - **Buy joker** (−5): a 1×1 wild square, placed immediately.
 6. The game ends when the board fills or no legal, affordable placement remains.
@@ -49,8 +49,8 @@ Each of the 5 rows and 5 columns is a 5-card poker hand:
 
 | Mode | Joker in deck | Deck squares | Target |
 |---|---|---|---|
-| Easy | yes (1) | 105 (12×2 + 15×3 + 9×4) | 300 |
-| Hard | no | 104 (12×2 + 16×3 + 8×4) | 350 |
+| Easy | yes (1) | 105 (19×1 + 10×2 + 10×3 + 9×4) | 300 |
+| Hard | no | 104 (18×1 + 10×2 + 10×3 + 9×4) | 350 |
 
 Every one of the 52 cards appears **twice** in the deck, and no rank ever
 repeats on a single tile.

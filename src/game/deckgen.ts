@@ -17,19 +17,19 @@ import { SHAPES_BY_SIZE, type ShapeName, type Tile } from './tiles'
 import { makeRng, randInt, shuffle, type Rng } from './rng'
 
 export interface DeckConfig {
-  // Number of tiles of each size.
-  sizeCounts: { 2: number; 3: number; 4: number }
+  // Number of tiles of each size (1–4).
+  sizeCounts: { 1: number; 2: number; 3: number; 4: number }
   // Whether a single joker square is mixed into the deck.
   joker: boolean
 }
 
 export const EASY_DECK: DeckConfig = {
-  sizeCounts: { 2: 12, 3: 15, 4: 9 }, // 24 + 45 + 36 = 105 squares
+  sizeCounts: { 1: 19, 2: 10, 3: 10, 4: 9 }, // 19 + 20 + 30 + 36 = 105 squares
   joker: true,
 }
 
 export const HARD_DECK: DeckConfig = {
-  sizeCounts: { 2: 12, 3: 16, 4: 8 }, // 24 + 48 + 32 = 104 squares
+  sizeCounts: { 1: 18, 2: 10, 3: 10, 4: 9 }, // 18 + 20 + 30 + 36 = 104 squares
   joker: false,
 }
 
@@ -82,7 +82,7 @@ function assignRanks(tiles: WorkTile[], rng: Rng): boolean {
 function buildWorkTiles(config: DeckConfig, rng: Rng): WorkTile[] {
   const tiles: WorkTile[] = []
   for (const sizeStr of Object.keys(config.sizeCounts)) {
-    const size = Number(sizeStr) as 2 | 3 | 4
+    const size = Number(sizeStr) as 1 | 2 | 3 | 4
     for (let i = 0; i < config.sizeCounts[size]; i++) {
       tiles.push({ size, cardCapacity: size, ranks: new Set(), hasJoker: false, cards: [] })
     }
